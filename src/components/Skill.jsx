@@ -1,9 +1,20 @@
+
 import SkillCard from "./SkillCard";
+import {
+  Code2,
+  Server,
+  Smartphone,
+  Database,
+  Wrench,
+} from "lucide-react";
 
 const skillGroups = [
   {
+    id: "frontend",
     title: "Frontend Development",
+    icon: Code2,
     description: "Building responsive and user-friendly web interfaces.",
+    code: "const view = <Portfolio />;",
     skills: [
       {
         imgSrc: "/images/html.svg",
@@ -33,8 +44,12 @@ const skillGroups = [
     ],
   },
   {
+    id: "backend",
     title: "Backend Development",
-    description: "Developing APIs, business logic, and server-side applications.",
+    icon: Server,
+    description:
+      "Developing APIs, business logic, and server-side applications.",
+    code: 'app.MapGet("/api/status", handler);',
     skills: [
       {
         imgSrc: "/images/.net.svg",
@@ -64,8 +79,12 @@ const skillGroups = [
     ],
   },
   {
+    id: "mobile",
     title: "Mobile and Programming",
-    description: "Programming experience across mobile and system development.",
+    icon: Smartphone,
+    description:
+      "Programming experience across mobile and system development.",
+    code: "class MainActivity : Activity()",
     skills: [
       {
         imgSrc: "/images/kotlin.svg",
@@ -85,8 +104,12 @@ const skillGroups = [
     ],
   },
   {
+    id: "database",
     title: "Databases",
-    description: "Designing, querying, and integrating relational and NoSQL databases.",
+    icon: Database,
+    description:
+      "Designing, querying, and integrating relational and NoSQL databases.",
+    code: "SELECT * FROM applications;",
     skills: [
       {
         imgSrc: "/images/oracle.svg",
@@ -106,8 +129,12 @@ const skillGroups = [
     ],
   },
   {
+    id: "tools",
     title: "Tools and Platforms",
-    description: "Tools used for development, collaboration, and deployment.",
+    icon: Wrench,
+    description:
+      "Tools used for development, collaboration, and deployment.",
+    code: "git status --short",
     skills: [
       {
         imgSrc: "/images/git.svg",
@@ -125,57 +152,69 @@ const skillGroups = [
 
 const Skill = () => {
   return (
-    <section
-      id="skills"
-      className="section"
-      aria-labelledby="skills-heading"
-    >
+    <section id="skills" className="section-section section-skills" aria-labelledby="skills-heading">
       <div className="container">
-        {/* Section Header */}
-        <div className="text-center reveal-up">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] opacity-70 mb-2">
-            Technical Skills
-          </p>
+        <header className="section-heading section-heading-split">
+          <div>
+            <p className="eyebrow"><span className="section-index">05</span> Technical skills</p>
+            <h2 id="skills-heading" className="section-title">
+              <span className="heading-line-mask"><span className="heading-line">Tools for making</span></span>
+              <span className="heading-line-mask"><span className="heading-line">things work.</span></span>
+            </h2>
+            <p className="section-introduction">Programming languages, frameworks, databases, and tools I use across web, mobile, and enterprise application development.</p>
+          </div>
+          <div className="skills-overview" aria-label="18 technologies across five categories">
+            <strong>18 <span>technologies</span></strong>
+            <i aria-hidden="true" />
+            <strong>05 <span>categories</span></strong>
+          </div>
+        </header>
 
-          <h2 id="skills-heading" className="skill-title headline-2">
-            Technologies I Work With
-          </h2>
+        <div className="skills-bento-grid">
+          {skillGroups.map(
+            ({
+              id,
+              title,
+              description,
+              code,
+              skills,
+              icon: CategoryIcon,
+            }) => (
+              <section
+                key={id}
+                className={`skill-category skill-category-${id}`}
+                aria-labelledby={`skill-category-${id}-heading`}
+              >
+                <div className="skill-category-heading">
+                  <span className="skill-category-icon" aria-hidden="true"><CategoryIcon size={20} strokeWidth={1.8} /></span>
+                  <div className="skill-category-copy">
+                    <p className="skill-category-number">/{String(skillGroups.findIndex((group) => group.id === id) + 1).padStart(2, "0")}</p>
+                    <h3 id={`skill-category-${id}-heading`}>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </div>
 
-          <p className="skill-description mt-3 mb-10 max-w-[60ch] mx-auto">
-            A collection of programming languages, frameworks, databases, and
-            development tools I use to build reliable web, mobile, and
-            enterprise applications.
-          </p>
+                <div className={`skill-grid skill-grid-${id}`}>
+                  {skills.map(({ imgSrc, label, desc }) => (
+                    <SkillCard
+                      key={label}
+                      imgSrc={imgSrc}
+                      label={label}
+                      desc={desc}
+                    />
+                  ))}
+                </div>
+
+                <div className="skill-code-preview">
+                  <span aria-hidden="true">$</span>
+                  <code>{code}</code>
+                  <span className="skill-code-cursor" aria-hidden="true" />
+                </div>
+              </section>
+            )
+          )}
         </div>
 
-        {/* Skill Categories */}
-        <div className="space-y-12">
-          {skillGroups.map(({ title, description, skills }) => (
-            <div key={title} className="skill-category reveal-up">
-              <div className="mb-5">
-                <h3 className="text-xl md:text-2xl font-semibold mb-2">
-                  {title}
-                </h3>
-
-                <p className="text-sm md:text-base opacity-70 max-w-[60ch]">
-                  {description}
-                </p>
-              </div>
-
-              <div className="skill-grid">
-                {skills.map(({ imgSrc, label, desc }) => (
-                  <SkillCard
-                    key={label}
-                    imgSrc={imgSrc}
-                    label={label}
-                    desc={desc}
-                    classes="reveal-up"
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

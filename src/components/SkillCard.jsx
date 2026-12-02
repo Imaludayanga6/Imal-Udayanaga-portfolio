@@ -2,13 +2,15 @@ import PropTypes from "prop-types";
 
 const SkillCard = ({ imgSrc, label, desc, classes = "" }) => {
   return (
-    <div className={`skill-card group ${classes}`}>
+    <article className={`skill-card group ${classes}`}>
       <figure className="skill-icon-box">
         <img
           src={imgSrc}
-          width={32}
-          height={32}
-          alt={label}
+          width={36}
+          height={36}
+          alt=""
+          loading="lazy"
+          decoding="async"
           className="skill-icon"
         />
       </figure>
@@ -17,7 +19,7 @@ const SkillCard = ({ imgSrc, label, desc, classes = "" }) => {
         <h3 className="skill-label">{label}</h3>
         <p className="skill-desc">{desc}</p>
       </div>
-    </div>
+    </article>
   );
 };
 

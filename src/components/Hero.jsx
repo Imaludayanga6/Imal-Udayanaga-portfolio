@@ -1,99 +1,133 @@
-import { ButtonPrimary, ButtonOutline } from "./Button";
+import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-const Hero = () => {
-  return (
-    <section
-      id="home"
-      className="pt-28 lg:pt-36"
-      aria-labelledby="hero-title"
-    >
-      <div className="container items-center lg:grid lg:grid-cols-2 lg:gap-12">
-        {/* Text Content */}
-        <div>
-          {/* Availability Status */}
-          <div className="flex items-center gap-3">
-            <figure className="img-box w-9 h-9 rounded-lg overflow-hidden">
-              <img
-                src="/images/imal.jpeg"
-                width={40}
-                height={40}
-                alt="Imal Udayanga"
-                className="img-cover"
-              />
-            </figure>
+const coreTechnologies = ["React.js", ".NET Core", "Oracle Database", "REST APIs"];
 
-            <div className="hero-status flex items-center gap-2 text-sm tracking-wide">
-              <span className="relative flex w-2 h-2" aria-hidden="true">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full w-2 h-2 bg-emerald-500" />
-              </span>
+const Hero = () => (
+  <section id="home" className="hero-section" aria-labelledby="hero-title">
+    <div className="hero-grid-pattern" aria-hidden="true" />
+    <div className="container hero-layout">
+      <div className="hero-copy">
+        <p className="eyebrow hero-eyebrow">
+          <span className="section-index">01</span>
+          <span>Developer portfolio <i>/</i> Sri Lanka</span>
+        </p>
 
-              <span>
-                Open to Software Engineering Opportunities
-              </span>
-            </div>
-          </div>
+        <p className="availability">
+          <span className="availability-dot" aria-hidden="true" />
+          Open to Software Engineering Opportunities
+        </p>
 
-          {/* Main Heading */}
-          <h1
-            id="hero-title"
-            className="hero-title headline-1 max-w-[21ch] sm:max-w-[25ch] lg:max-w-[21ch] mt-5 mb-4"
-          >
-            Software Engineer Building Reliable Digital Solutions
-          </h1>
+        <h1 id="hero-title" className="hero-title">
+          <span className="hero-name">
+            <span className="hero-line-mask"><span className="hero-name-line">Imal</span></span>
+            <span className="hero-line-mask"><span className="hero-name-line">Udayanga<span className="hero-period">.</span></span></span>
+          </span>
+          <span className="hero-role">
+            <span className="hero-line-mask"><span className="hero-role-line">Software engineer</span></span>
+            <span className="hero-line-mask"><span className="hero-role-line">building <em>reliable systems.</em></span></span>
+          </span>
+        </h1>
 
-          {/* Introduction */}
-          <p className="hero-description text-base md:text-lg mb-8 lg:mb-10 max-w-[52ch]">
-            I&apos;m Imal Udayanga, a final-year IT undergraduate at SLIIT
-            with hands-on experience developing full-stack web and enterprise
-            applications using React.js, .NET Core, Oracle Database, and
-            modern software engineering practices.
-          </p>
+        <p className="hero-description">
+          I&apos;m a final-year IT undergraduate at SLIIT with hands-on experience
+          developing full-stack web and enterprise applications using React.js,
+          .NET Core, Oracle Database, and modern software engineering practices.
+        </p>
 
-          {/* Call-to-Action Buttons */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <ButtonPrimary
-              label="View Projects"
-              icon="arrow_downward"
-              href="#work"
-            />
-
-            <ButtonOutline
-              label="Download CV"
-              icon="download"
-              href="/Imal_Udayanga_CV.pdf"
-              download
-            />
-          </div>
-
-          {/* Technology Summary */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm opacity-80">
-            <span>React.js</span>
-            <span aria-hidden="true">•</span>
-            <span>.NET Core</span>
-            <span aria-hidden="true">•</span>
-            <span>Oracle Database</span>
-            <span aria-hidden="true">•</span>
-            <span>REST APIs</span>
-          </div>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#work">
+            Explore projects <ArrowDown size={16} aria-hidden="true" />
+          </a>
+          <a className="button button-quiet" href="/Imal_Udayanga_CV.pdf" download>
+            Download CV <Download size={15} aria-hidden="true" />
+          </a>
+          <a className="button button-quiet" href="#contact">
+            Contact <Mail size={15} aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Hero Image */}
-      <div className="mt-14 lg:mt-0 w-full flex justify-center lg:block">
-        <figure className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[440px] mx-auto lg:ml-auto">
+        <div className="hero-socials" aria-label="Professional profiles">
+          <a href="https://github.com/Imaludayanga6" target="_blank" rel="noopener noreferrer">
+            <FaGithub aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a href="https://www.linkedin.com/in/imal-udayanga-b13631269" target="_blank" rel="noopener noreferrer">
+            <FaLinkedin aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="hero-stack">
+          <span className="micro-label">Currently working with</span>
+          <div className="hero-stack-list">
+            {coreTechnologies.map((technology, index) => (
+              <span key={technology}>
+                <i aria-hidden="true">{String(index + 1).padStart(2, "0")}</i>
+                {technology}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="hero-art"
+        role="group"
+        aria-label="Profile and technology overview"
+        onPointerMove={(event) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+              !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const image = event.currentTarget.querySelector(".hero-portrait img");
+          image?.style.setProperty("--portrait-x", `${(event.clientX - bounds.left - bounds.width / 2) * 0.018}px`);
+          image?.style.setProperty("--portrait-y", `${(event.clientY - bounds.top - bounds.height / 2) * 0.018}px`);
+        }}
+        onPointerLeave={(event) => {
+          const image = event.currentTarget.querySelector(".hero-portrait img");
+          image?.style.setProperty("--portrait-x", "0px");
+          image?.style.setProperty("--portrait-y", "0px");
+        }}
+      >
+        <div className="hero-art-orbit hero-art-orbit-one" aria-hidden="true" />
+        <div className="hero-art-orbit hero-art-orbit-two" aria-hidden="true" />
+        <div className="hero-art-label hero-art-label-top"><span>IM / 01</span><span>SOFTWARE ENGINEER</span></div>
+        <figure className="hero-portrait">
           <img
             src="/images/Imal2.png"
             width={656}
             height={656}
             alt="Portrait of Imal Udayanga, Software Engineer"
-            className="w-full h-auto object-contain"
-            fetchPriority="high"
           />
+          <figcaption>
+            <span>IMAL UDAYANGA</span>
+            <span>Information Technology · SLIIT</span>
+          </figcaption>
         </figure>
+
+        <div className="hero-code-card" role="group" aria-label="Developer technology profile">
+          <div className="editor-topbar">
+            <span className="editor-window-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="editor-file">engineer.ts</span>
+            <span className="editor-status">● active</span>
+          </div>
+          <pre aria-label="Code example showing my actual technologies"><code>
+            <span className="code-line"><i>01</i><b>const</b> engineer = {"{"}</span>
+            <span className="code-line"><i>02</i>  name: <strong>&quot;Imal Udayanga&quot;</strong>,</span>
+            <span className="code-line"><i>03</i>  stack: [</span>
+            <span className="code-line"><i>04</i>    <strong>&quot;React.js&quot;</strong>, <strong>&quot;.NET Core&quot;</strong>,</span>
+            <span className="code-line"><i>05</i>    <strong>&quot;Oracle Database&quot;</strong></span>
+            <span className="code-line"><i>06</i>  ]</span>
+            <span className="code-line"><i>07</i>{"}"}<span className="code-typing-cursor" aria-hidden="true" /></span>
+          </code></pre>
+        </div>
+
+        <span className="hero-art-index" aria-hidden="true">01 <i>—</i> 08</span>
       </div>
-      </div>
-    </section>
-  );
-};
+    </div>
+    <div className="hero-bottomline" aria-hidden="true">
+      <span>RELIABLE SOFTWARE · THOUGHTFUL ENGINEERING · CONTINUOUS LEARNING</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+  </section>
+);
 
 export default Hero;

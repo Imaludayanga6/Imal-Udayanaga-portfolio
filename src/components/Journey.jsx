@@ -1,128 +1,55 @@
-const journeyItems = [
-  {
-  title: "Software Engineering Intern",
-  location: "Sri Lanka Insurance Corporation (SLIC)",
-  date: "March 2025 - June 2026",
-  description:
-    "Contributed to enterprise software development using React.js, ASP.NET Core Web API, and Oracle Database.",
-  highlights: [
-    "Contributed to the Life Net Dashboard Revamp",
-    "Developed features for the Loss Incident Reporting System",
-    "Integrated frontend interfaces with REST APIs",
-    "Worked with Oracle Database and role-based access control",
-  ],
-  icon: "work",
-},
-  {
-    title: "B.Sc. (Hons) in Information Technology",
-    location: "Sri Lanka Institute of Information Technology (SLIIT)",
-    date: "2022 - Present",
-    description:
-      "Final-year undergraduate developing knowledge and practical experience in software engineering, full-stack development, databases, and mobile application development.",
-    highlights: [
-      "Full-stack web application development",
-      "Object-oriented programming",
-      "Database design and management",
-      "Mobile application development",
-    ],
-    icon: "school",
-  },
-];
+import { ArrowUpRight, BriefcaseBusiness, Check } from "lucide-react";
 
-const Journey = () => {
-  return (
-    <section
-      id="journey"
-      className="section"
-      aria-labelledby="journey-heading"
-    >
-      <div className="container">
-        <div className="mb-10 reveal-up">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] opacity-70 mb-2">
-            Experience & Education
-          </p>
-
-          <h2
-            id="journey-heading"
-            className="journey-title headline-2 mb-3"
-          >
-            My Professional Journey
+const Journey = () => (
+  <section id="journey" className="section-section section-experience" aria-labelledby="journey-heading">
+    <div className="container">
+      <header className="section-heading section-heading-split">
+        <div>
+          <p className="eyebrow"><span className="section-index">03</span> Professional experience</p>
+          <h2 id="journey-heading" className="section-title">
+            <span className="heading-line-mask"><span className="heading-line">Work that moves</span></span>
+            <span className="heading-line-mask"><span className="heading-line">ideas forward.</span></span>
           </h2>
-
-          <p className="max-w-[60ch] mx-auto leading-relaxed opacity-75">
-            A summary of my industry experience and academic background in
-            software engineering and information technology.
-          </p>
         </div>
+        <p className="section-introduction">Industry experience contributing to enterprise software, responsive interfaces, APIs, and database-backed systems.</p>
+      </header>
 
-        <div className="journey-timeline">
-          {journeyItems.map(
-            ({
-              title,
-              location,
-              date,
-              description,
-              highlights,
-              icon,
-            }) => (
-              <article
-                key={`${title}-${location}`}
-                className="journey-item reveal-up"
-              >
-                <span className="journey-icon" aria-hidden="true">
-                  <span className="material-symbols-rounded">
-                    {icon}
-                  </span>
-                </span>
-
-                <div className="journey-card">
-                  <div className="journey-header">
-                    <h3 className="journey-card-title">
-                      {title}
-                    </h3>
-
-                    <span className="journey-date">
-                      {date}
-                    </span>
-                  </div>
-
-                  <p className="journey-location">
-                    <span
-                      className="material-symbols-rounded"
-                      aria-hidden="true"
-                    >
-                      location_on
-                    </span>
-
-                    {location}
-                  </p>
-
-                  <p className="journey-description">
-                    {description}
-                  </p>
-
-                  <ul className="journey-highlight-list">
-                    {highlights.map((highlight) => (
-                      <li key={highlight}>
-                        <span
-                          className="material-symbols-rounded"
-                          aria-hidden="true"
-                        >
-                          check_circle
-                        </span>
-
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            )
-          )}
-        </div>
+      <div className="experience-timeline">
+        <span className="experience-timeline-draw" aria-hidden="true" />
+        <article className="experience-entry reveal-up">
+          <div className="experience-marker" aria-hidden="true"><span>01</span><i /></div>
+          <div className="experience-card">
+            <div className="experience-meta">
+              <span className="experience-type"><BriefcaseBusiness size={15} aria-hidden="true" /> Internship</span>
+              <span className="experience-date">March 2025 <i>—</i> June 2026</span>
+            </div>
+            <div className="experience-main">
+              <div className="experience-title-block">
+                <p className="experience-company">Sri Lanka Insurance Corporation (SLIC)</p>
+                <h3>Software Engineering Intern</h3>
+                <p className="experience-summary">Contributed to enterprise software development using React.js, ASP.NET Core Web API, and Oracle Database.</p>
+              </div>
+              <div className="experience-projects">
+                <p className="micro-label">Selected contributions</p>
+                <ul>
+                  <li><Check size={15} aria-hidden="true" /><span>Contributed to the Life Net Dashboard Revamp</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Developed features for the Loss Incident Reporting System</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Integrated frontend interfaces with REST APIs</span></li>
+                  <li><Check size={15} aria-hidden="true" /><span>Worked with Oracle Database and role-based access control</span></li>
+                </ul>
+              </div>
+            </div>
+            <div className="experience-footer">
+              <div className="experience-tech" aria-label="Technologies and methods">
+                {["React.js", "ASP.NET Core Web API", "Oracle Database", "REST APIs", "Role-based access control"].map((item) => <span key={item}>{item}</span>)}
+              </div>
+              <span className="experience-endmark" aria-hidden="true"><ArrowUpRight size={17} /></span>
+            </div>
+          </div>
+        </article>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Journey;

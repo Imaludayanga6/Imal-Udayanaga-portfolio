@@ -1,39 +1,27 @@
+import { BriefcaseBusiness, Code2, Lightbulb, Users } from "lucide-react";
+
 const aboutItems = [
-  {
-    label: "Projects Completed",
-    number: 6,
-  },
-  {
-    label: "Years of Coding",
-    number: 3,
-  },
+  { label: "Projects completed", number: 7 },
+  { label: "Years of coding", number: 3 },
 ];
 
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="section"
-      aria-labelledby="about-heading"
-    >
-      <div className="container">
-        <div className="about-card p-7 rounded-2xl md:p-12 reveal-up">
-          {/* Section Heading */}
-          <div className="mb-6 md:mb-8">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] opacity-70 mb-2">
-              About Me
-            </p>
+const About = () => (
+  <section id="about" className="section-section" aria-labelledby="about-heading">
+    <div className="container">
+      <header className="section-heading">
+        <p className="eyebrow"><span className="section-index">02</span> About me</p>
+        <h2 id="about-heading" className="section-title">
+          <span className="heading-line-mask"><span className="heading-line">Thoughtful by design.</span></span>
+          <span className="heading-line-mask"><span className="heading-line">Reliable by default.</span></span>
+        </h2>
+        <p className="section-introduction">A practical approach to software, shaped by real-world problems, collaborative work, and continuous learning.</p>
+      </header>
 
-            <h2
-              id="about-heading"
-              className="headline-2 max-w-[24ch]"
-            >
-              Building practical software solutions for real-world problems
-            </h2>
-          </div>
-
-          {/* About Description */}
-          <div className="about-description space-y-5 md:text-lg leading-relaxed">
+      <div className="about-bento">
+        <article className="about-tile about-biography reveal-up">
+          <div className="tile-topline"><span className="tile-code-mark">01 / PROFILE</span><Code2 size={18} aria-hidden="true" /></div>
+          <h3>Building practical software solutions for real-world problems</h3>
+          <div className="about-prose">
             <p>
               I am a final-year undergraduate pursuing a B.Sc. (Hons) in
               Information Technology at the Sri Lanka Institute of Information
@@ -41,15 +29,13 @@ const About = () => {
               <strong>Software Engineering Intern</strong> at Sri Lanka
               Insurance Corporation.
             </p>
-
             <p>
               During my internship, I contributed to enterprise applications
-              such as the Life Insurance Dashboard Revamp and the Loss Incident
+              such as the Life Net Dashboard Revamp and the Loss Incident
               Reporting System. My responsibilities included developing
               responsive user interfaces, integrating REST APIs, implementing
               backend functionality, and working with enterprise databases.
             </p>
-
             <p>
               I have practical experience with React.js, ASP.NET Core, .NET Web
               API, Oracle Database, and modern software development practices. I
@@ -57,7 +43,6 @@ const About = () => {
               applications while continuously improving my technical and
               problem-solving skills.
             </p>
-
             <p>
               I am currently seeking Software Engineering opportunities where I
               can contribute to meaningful projects, collaborate with
@@ -65,87 +50,51 @@ const About = () => {
               professional software engineer.
             </p>
           </div>
+          <div className="about-signoff"><span>IMAL UDAYANGA</span><span>SOFTWARE ENGINEER / SLIIT</span></div>
+        </article>
 
-          {/* Key Highlights */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            <div className="about-highlight rounded-xl p-4">
-              <span className="material-symbols-rounded mb-2" aria-hidden="true">
-                code
-              </span>
-
-              <h3 className="font-semibold mb-1">
-                Full-Stack Development
-              </h3>
-
-              <p className="text-sm opacity-75">
-                Building frontend, backend, API, and database-driven
-                applications.
-              </p>
-            </div>
-
-            <div className="about-highlight rounded-xl p-4">
-              <span className="material-symbols-rounded mb-2" aria-hidden="true">
-                business_center
-              </span>
-
-              <h3 className="font-semibold mb-1">
-                Industry Experience
-              </h3>
-
-              <p className="text-sm opacity-75">
-                Contributed to enterprise software projects during my
-                internship.
-              </p>
-            </div>
-
-            <div className="about-highlight rounded-xl p-4 sm:col-span-2 md:col-span-1">
-              <span className="material-symbols-rounded mb-2" aria-hidden="true">
-                groups
-              </span>
-
-              <h3 className="font-semibold mb-1">
-                Team Collaboration
-              </h3>
-
-              <p className="text-sm opacity-75">
-                Experienced in teamwork, debugging, version control, and
-                iterative development.
-              </p>
-            </div>
+        <article className="about-tile about-focus-tile reveal-up">
+          <div className="tile-topline"><span className="tile-code-mark">02 / FOCUS</span><Code2 size={18} aria-hidden="true" /></div>
+          <h3>Full-Stack Development</h3>
+          <p>Building frontend, backend, API, and database-driven applications.</p>
+          <div className="about-flow" aria-hidden="true">
+            <span>UI</span><i /><span>API</span><i /><span>DB</span>
           </div>
+        </article>
 
-          {/* Statistics */}
-          <div className="mt-8 pt-7 border-t border-current/10 flex flex-wrap items-center gap-6 md:gap-10">
+        <article className="about-tile about-experience-tile reveal-up">
+          <div className="tile-topline"><span className="tile-code-mark">03 / PRACTICE</span><BriefcaseBusiness size={18} aria-hidden="true" /></div>
+          <h3>Industry Experience</h3>
+          <p>Contributed to enterprise software projects during my internship.</p>
+          <span className="about-tile-foot">SLIC <i>·</i> ENTERPRISE SOFTWARE</span>
+        </article>
+
+        <article className="about-tile about-collaboration-tile reveal-up">
+          <div className="tile-topline"><span className="tile-code-mark">04 / PEOPLE</span><Users size={18} aria-hidden="true" /></div>
+          <h3>Team Collaboration</h3>
+          <p>Experienced in teamwork, debugging, version control, and iterative development.</p>
+        </article>
+
+        <article className="about-tile about-interest-tile reveal-up">
+          <div className="tile-topline"><span className="tile-code-mark">05 / INTERESTS</span><Lightbulb size={18} aria-hidden="true" /></div>
+          <h3>What drives my work</h3>
+          <p>Problem solving, reliable applications, user-friendly interfaces, and learning through building.</p>
+        </article>
+
+        <article className="about-tile about-stat-tile reveal-up" aria-label="Portfolio statistics">
+          <div className="tile-topline"><span className="tile-code-mark">06 / IN NUMBERS</span><span>↗</span></div>
+          <div className="about-stats">
             {aboutItems.map(({ label, number }) => (
               <div className="about-stat" key={label}>
-                <div className="flex items-center mb-1 md:mb-2">
-                  <span className="about-number text-2xl font-bold md:text-4xl">
-                    {number}
-                    <span className="about-plus font-semibold md:text-3xl">
-                      +
-                    </span>
-                  </span>
-                </div>
-
-                <p className="about-label text-sm">
-                  {label}
-                </p>
+                <strong><span className="stat-count" data-count={number}>{number}</span><span>+</span></strong>
+                <span>{label}</span>
               </div>
             ))}
-
-            <img
-              src="/images/logo.png"
-              alt="Imal Udayanga portfolio logo"
-              width={40}
-              height={40}
-              loading="lazy"
-              className="about-logo ml-auto w-9 h-9 md:w-11 md:h-11 object-contain"
-            />
           </div>
-        </div>
+        </article>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;
